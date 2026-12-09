@@ -78,7 +78,7 @@ diff --git a/crates/metal2vulkan-runtime/src/device.rs b/crates/metal2vulkan-run
          let mesh = (capabilities.extensions)
              .contains(&ash::ext::mesh_shader::NAME)
              .then(|| ash::ext::mesh_shader::Device::new(vk_instance, &device));
-@@ -1089,7 +1104,7 @@ impl Device {
+@@-1089,7 +1104,7 @@ impl Device {
              device_local,
              unified_memory,
              fill_skips,
@@ -88,12 +88,10 @@ diff --git a/crates/metal2vulkan-runtime/src/device.rs b/crates/metal2vulkan-run
 -            feedback_loop: capabilities.feedback_loop,
 +            feedback_loop,
              render_passes,
-             --- a/crates/metal2vulkan-runtime/src/device.rs
-+++ b/crates/metal2vulkan-runtime/src/device.rs
-@@ -2031,6 +2046,14 @@ impl Core {
-         self.unified_memory
-     }
- 
+             @@ -2031,6 +2046,14 @@ impl Core {
+            self.unified_memory
+          }
+         
 +    /// Whether the driver's `vkCmdFillBuffer` writes nothing for a range that starts on a
 +    /// multiple of 64 KiB past the buffer's start and is shorter than 64 KiB
 +    /// (`crate::fill::skipped`, where it was measured): Qualcomm's driver. The runtime's fills of

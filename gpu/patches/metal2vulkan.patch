@@ -87,7 +87,7 @@ diff --git a/crates/metal2vulkan-runtime/src/device.rs b/crates/metal2vulkan-run
 -            feedback_loop: capabilities.feedback_loop,
 +            feedback_loop,
              render_passes,
-             @@ -2028,9 +2043,17 @@ impl Core {
+@@ -2028,9 +2043,17 @@ impl Core {
      /// Whether all memory types are host-visible and device-local (`UMA`).
      pub(crate) fn unified_memory(&self) -> bool {
          self.unified_memory

@@ -88,6 +88,8 @@ diff --git a/crates/metal2vulkan-runtime/src/device.rs b/crates/metal2vulkan-run
 -            feedback_loop: capabilities.feedback_loop,
 +            feedback_loop,
              render_passes,
+             --- a/crates/metal2vulkan-runtime/src/device.rs
++++ b/crates/metal2vulkan-runtime/src/device.rs
 @@ -2031,6 +2046,14 @@ impl Core {
          self.unified_memory
      }

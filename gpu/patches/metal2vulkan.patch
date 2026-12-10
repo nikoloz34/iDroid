@@ -62,7 +62,7 @@ diff --git a/crates/metal2vulkan-runtime/src/device.rs b/crates/metal2vulkan-run
              counters,
              ticks,
              calibrated,
-@@ -1007,7 +1014,15 @@ impl Device {
+@@ -1007,7 +1014,14 @@ impl Device {
          let fault = (capabilities
              .extensions
              .contains(&ash::ext::device_fault::NAME))
